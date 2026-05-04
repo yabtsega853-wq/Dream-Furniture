@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Dream Furniture | Premium Craftsmanship</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFCF8;
+            color: #1F2A2F;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Sticky Header - Optimized with will-change */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 245, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            will-change: transform;
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #A67B5B, #6B4E3A);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2C3E2F;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #A67B5B;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn-call,
+        .btn-wa {
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-call {
+            background: #1F2A2F;
+            color: white;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-call:hover,
+        .btn-wa:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.96);
+        }
+
+        /* Hero Section - Optimized video loading */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background: #A67B5B;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: #8B5A3C;
+            transform: scale(1.02);
+        }
+
+        /* Sections */
+        .section {
+            max-width: 1280px;
+            margin: 5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: -0.01em;
+            border-left: 5px solid #A67B5B;
+            padding-left: 1.2rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            will-change: transform;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover img {
+            transform: scale(1.02);
+        }
+
+        .service-card h3 {
+            padding: 1.2rem 1.2rem 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .service-card p {
+            padding: 0 1.2rem 1.2rem;
+            color: #5A6E6F;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            border-radius: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1 / 1;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s;
+            background: #f0f0f0;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.25s;
+        }
+
+        .lightbox.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+        }
+
+        /* Video Section */
+        .video-section {
+            background: #F3EFE7;
+            border-radius: 36px;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.2);
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+        }
+
+        /* Map & CTA */
+        .map-cta {
+            background: #E8E2D5;
+            border-radius: 36px;
+            padding: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .map-cta-text {
+            flex: 1;
+        }
+
+        .map-cta-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-directions {
+            background: #2C3E2F;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: 0.2s;
+        }
+
+        .btn-directions:hover {
+            background: #1F2A2F;
+            transform: scale(0.98);
+        }
+
+        footer {
+            background-color: #1F2A2F;
+            color: #CDD7D6;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 760px) {
+            .header-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .map-cta-text h3 {
+                font-size: 1.4rem;
+            }
+        }
+
+        .floating-wa {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #25D366;
+            border-radius: 60px;
+            padding: 12px 18px;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            z-index: 99;
+            font-size: 0.9rem;
+        }
+
+        .floating-wa i {
+            font-size: 1.7rem;
+        }
+
+        /* Optimized loading states */
+        .lazy {
+            opacity: 0;
+            transition: opacity 0.3s ease-in;
+        }
+
+        .lazy.loaded {
+            opacity: 1;
+        }
+
+        img:not([src]) {
+            visibility: hidden;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sticky-header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>🏠 Dream Furniture</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#services">Collections</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#video">Craftsmanship</a>
+                <a href="#contact">Visit Us</a>
+            </div>
+            <div class="header-buttons">
+                <button class="btn-call" id="callBtn"><i class="fas fa-phone-alt"></i> Call</button>
+                <button class="btn-wa" id="whatsappHeaderBtn"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Optimized Video (preload metadata for performance) -->
+    <section id="home" class="hero">
+        <video autoplay muted loop playsinline preload="metadata" class="hero-video"
+            poster="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1200&auto=format&q=80">
+            <source
+                src="https://assets.mixkit.co/videos/preview/mixkit-woodworker-crafting-a-wooden-chair-32816-small.mp4"
+                type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Timeless Elegance, Modern Craft</h1>
+            <p>Handcrafted furniture that transforms houses into homes. Sustainable woods, artisan passion.</p>
+            <button class="btn-primary" id="exploreBtn">Explore Collection</button>
+        </div>
+    </section>
+
+    <!-- Services / Featured Images - Optimized with srcset and lazy loading -->
+    <section id="services" class="section">
+        <h2 class="section-title">Signature Collections</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <img class="lazy"
+                    data-src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&auto=format&q=80"
+                    alt="Modern Sofa" width="600" height="400">
+                <h3>Lounge Series</h3>
+                <p>Italian leather & velvet finishes — comfort meets luxury.</p>
+            </div>
+            <div class="service-card">
+                <img class="lazy"
+                    data-src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=600&auto=format&q=80"
+                    alt="Dining Table" width="600" height="400">
+                <h3>Rustic Oak Tables</h3>
+                <p>Hand-carved edges, eco-friendly finish. Perfect for gatherings.</p>
+            </div>
+            <div class="service-card">
+                <img class="lazy"
+                    data-src="https://images.unsplash.com/photo-1616486338812-3badae4b4e1a?w=600&auto=format&q=80"
+                    alt="Bedroom" width="600" height="400">
+                <h3>Master Bedroom</h3>
+                <p>Minimalist walnut beds with integrated storage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery with Optimized Lazy Loading & Lightbox -->
+    <section id="gallery" class="section">
+        <h2 class="section-title">Studio Gallery</h2>
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Video Showcase - Lazy load iframe for performance -->
+    <section id="video" class="section">
+        <div class="video-section">
+            <h2 class="section-title" style="border-left-color: #fff; color:#2C3E2F;">The Art of Woodworking</h2>
+            <div class="video-wrapper">
+                <iframe id="youtubeIframe"
+                    data-src="https://www.youtube.com/embed/DKcWXMJ3lzg?autoplay=0&mute=0&controls=1"
+                    title="Furniture Making"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen loading="lazy"></iframe>
+            </div>
+            <p style="margin-top: 1.5rem;">Watch our artisans breathe life into raw timber — every groove tells a story.
+            </p>
+        </div>
+    </section>
+
+    <!-- Get Directions -->
+    <section id="contact" class="section">
+        <div class="map-cta">
+            <div class="map-cta-text">
+                <h3><i class="fas fa-map-marker-alt"></i> Visit Our Showroom</h3>
+                <p>Dream Furniture, located in the heart of the city. Open Mon - Sat: 08:30–19:00</p>
+                <a href="https://maps.app.goo.gl/QhVi4gwQU17tc2xBA" target="_blank" class="btn-directions"
+                    id="directionsBtn">
+                    <i class="fas fa-directions"></i> Get Directions
+                </a>
+            </div>
+            <div>
+                <img class="lazy"
+                    data-src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=400&auto=format&q=80"
+                    style="border-radius: 28px; width: 100%; max-width: 240px; object-fit: cover;" alt="map preview"
+                    width="240" height="240">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Dream Furniture — Where Vision Meets Craftsmanship | Quality since 2010</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;"><i class="fas fa-store"></i> Visit our Google Maps listing for
+            real-time updates</p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/971501234567?text=Hello%20Dream%20Furniture%2C%20I%27m%20interested%20in%20your%20premium%20collections!"
+        class="floating-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i> Chat with us
+    </a>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Expanded view">
+    </div>
+
+    <script>
+        // Compressed & optimized gallery images (web-friendly sizes, high quality but compressed)
+        const galleryImages = [
+            "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&auto=format&q=75",
+            "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&auto=format&q=75",
+            "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&auto=format&q=75",
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&auto=format&q=75",
+            "https://images.unsplash.com/photo-1586023492121-27b2a045efd7?w=800&auto=format&q=75",
+            "https://images.unsplash.com/photo-1567016432779-094069958ea5?w=800&auto=format&q=75"
+        ];
+
+        // Lazy loading implementation with Intersection Observer
+        const lazyImages = document.querySelectorAll('.lazy');
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    const src = img.getAttribute('data-src');
+                    if (src) {
+                        img.src = src;
+                        img.removeAttribute('data-src');
+                        img.classList.add('loaded');
+                    }
+                    observer.unobserve(img);
+                }
+            });
+        }, {
+            rootMargin: '50px 0px', // Start loading 50px before they appear
+            threshold: 0.01
+        });
+
+        lazyImages.forEach(img => imageObserver.observe(img));
+
+        // Build gallery with lazy loading
+        const galleryContainer = document.getElementById('galleryGrid');
+        function buildGalleryOptimized() {
+            galleryImages.forEach(src => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                const img = document.createElement('img');
+                img.className = 'lazy';
+                img.setAttribute('data-src', src);
+                img.alt = "Dream Furniture Gallery";
+                img.width = 400;
+                img.height = 400;
+                img.loading = "lazy";
+                item.appendChild(img);
+                item.addEventListener('click', () => openLightbox(src));
+                galleryContainer.appendChild(item);
+                imageObserver.observe(img);
+            });
+        }
+        buildGalleryOptimized();
+
+        // Lazy load YouTube iframe when video section comes into view
+        const videoSection = document.querySelector('.video-section');
+        const iframe = document.getElementById('youtubeIframe');
+        let iframeLoaded = false;
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !iframeLoaded && iframe) {
+                    const src = iframe.getAttribute('data-src');
+                    if (src) {
+                        iframe.src = src;
+                        iframeLoaded = true;
+                    }
+                    videoObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        if (videoSection) videoObserver.observe(videoSection);
+
+        // Lightbox logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const closeLightbox = document.querySelector('.close-lightbox');
+
+        function openLightbox(imgSrc) {
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightboxFunc() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        closeLightbox.addEventListener('click', closeLightboxFunc);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightboxFunc();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightboxFunc();
+        });
+
+        // Buttons interactions
+        document.getElementById('callBtn').addEventListener('click', () => {
+            window.location.href = 'tel:+971501234567';
+        });
+        document.getElementById('whatsappHeaderBtn').addEventListener('click', () => {
+            window.open('https://wa.me/971501234567?text=Hello%20Dream%20Furniture%2C%20I%27m%20interested%20in%20your%20premium%20collections!', '_blank');
+        });
+        document.getElementById('exploreBtn').addEventListener('click', () => {
+            document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Scroll reveal animation with performance optimization (only on visible elements)
+        const revealElements = document.querySelectorAll('.service-card, .gallery-item, .video-section, .map-cta');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '20px' });
+
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.4s ease';
+            revealObserver.observe(el);
+        });
+
+        // Preload critical images after page load
+        window.addEventListener('load', () => {
+            // Preload first few gallery images for faster interaction
+            const preloadImages = galleryImages.slice(0, 3);
+            preloadImages.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+        });
+    </script>
+</body>
+
+</html>
